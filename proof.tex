@@ -37,7 +37,7 @@ pdftitle={End effects in long linked-sphere swimmers},pdfauthor={Xinglang Zhang 
 Equal contributions. Research note for review, 26 December 2026.
 
 \subt{Do accurate towing forces predict optimal swimming?}
-Place $n$ identical spheres on a line in a viscous fluid. By changing the gaps periodically they swim without net force. For infinitesimal strokes with fixed period, let $\eta_n$ be the largest ratio of mean speed in a chosen direction to mean power. Does the pairwise Rotne--Prager--Yamakawa (RPY) approximation give the leading value of $\eta_n$ for the exact no-slip problem?
+Place $n$ identical spheres on a line in a viscous fluid. By changing the gaps periodically they swim without net force. For infinitesimal strokes with fixed period, let $\eta_n$ be the largest ratio of mean speed in a chosen direction to mean power. How large is the limiting error of the pairwise Rotne--Prager--Yamakawa (RPY) approximation for the exact no-slip optimum?
 
 We propose a theorem for RPY and for the Oseen model. In both cases,
 \[
@@ -69,12 +69,12 @@ Set $z_i=i+X(t)+\eps x_i(t)$ for a fixed smooth $2\pi$-periodic real vector $x$ 
 Adding a periodic common motion to $x$ does not change the ratio. The limit in amplitude precedes the supremum and the limit in $n$. This ratio describes speed per power at fixed frequency. The order of limits and the choice of metric matter for comparison with finite-amplitude efficiencies.
 
 \page{2 \quad The open question}
-Write $\eta_n^{\St}$ and $\eta_n^{\rp}$ for the two problems just described. We ask
+Write $\eta_n^{\St}$ and $\eta_n^{\rp}$ for the two problems above. Prove or disprove that the following limit exists as a finite real number and is strictly below one:
 \[
-                       \boxed{\displaystyle
-                       \lim_{n\to\infty}\frac{\eta_n^{\St}}{\eta_n^{\rp}}=1\ ?}
+                      \boxed{\displaystyle
+        R=\lim_{n\to\infty}\frac{\eta_n^{\St}}{\eta_n^{\rp}}<1 .}
 \]
-The question is whether the equality holds, including existence of that limit. A rigorously separated subsequence would refute it. Establishing only the same growth order would leave the question unresolved.
+If true, give a rigorous enclosure $L\le R\le U<1$ with $U-L\le10^{-4}$. A proof of nonexistence or of a limit at least one refutes the assertion. The \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9150\#issuecomment-8106300878}{review of the original question} reports finite numerical ratios near $0.99507$. Section 16 supplies a separate diagnostic. Neither gives an enclosure for the limit.
 
 \subt{Why the comparison involves the ends}
 A sphere deep in a line moving as a rigid body receives substantial assistance from spheres in both directions. In the pair models the unit-speed towing forces near an end are larger by a factor of order $\sqrt{\log n}$ than the average. We prove that it is this scale which enters the optimal propulsion. Extending a periodic bulk wave to all $n$ spheres overlooks the role of the towing force distribution.
@@ -380,7 +380,7 @@ $n$ & $10^{10}\eta_n^{\rm Oseen}$ & $10^{10}\eta_n^{\rp}$ \\ \midrule
 \end{center}
 The independent calculation in \texttt{independent.py} differentiates the connection from arm rates to velocity by a complex step and works directly in arm coordinates. It reproduces all twelve brackets and tests finite cycles. The figure uses the 96-sphere RPY calculation. Its right panel shows squared oscillatory force amplitudes divided by their sum, distinct from the dissipated power which includes off-diagonal contributions.
 
-The finite enclosures concern the pair laws. No exact no-slip swimming data or explicit error at a finite $n$ for the asymptotic formulas are asserted.
+The finite enclosures concern the pair laws. The numerical multipole tests in Sections 16--17 do not certify exact Stokes optima or errors in the limiting formulas.
 
 \page{15 \quad Sources and limits of the comparison}
 \begin{enumerate}
@@ -396,4 +396,51 @@ We have not found the leading optimal swimming comparison between exact Stokes a
 
 \subt{Credit}
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivation, programming, verification, graphics and writing.
+
+The revision and the multipole calculations used OpenAI Codex (gpt-6.3-astra xhigh).
+
+\page{16 \quad An independent finite calculation}
+The review suggested that an omitted self-mobility term explains much of the difference. We test the modified RPY law with diagonal $1-(15/4)\sum_{j\ne i}(a/|z_i-z_j|)^4$ and unmodified off-diagonal entries. We also make a separate truncated Stokes calculation. Both are floating-point diagnostics. Neither changes the two models defining $R$.
+
+\subt{Exterior fields}
+Use spherical coordinates about each source with dimensionless radius $r$ in units of $a$ and polar angle $\theta$ from the axis. For each $1\le j\le L$ and $k=2-j,-j$ use the velocity components
+\[
+ v_r=j(j+1)r^{k-2}P_j(\cos\theta),\qquad
+ v_\theta=-k r^{k-2}\sin\theta\,P'_j(\cos\theta).
+\]
+Here $P_j$ is Legendre. They come from the axisymmetric stream function $r^k(1-x^2)P'_j(x)$, $x=\cos\theta$, in velocity and sphere-radius units. Indeed the Stokes stream operator $\partial_{rr}+(1-x^2)r^{-2}\partial_{xx}$ multiplies this separated function by $[k(k-1)-j(j+1)]r^{-2}$. Applying the operator twice gives zero at both powers. Only $j=k=1$ contributes to the net force: its $1/r$ term has the axial Stokeslet normalization $4/3$ in our force units. Other centers' fields are regular inside the ball.
+
+\subt{Boundary system}
+On each target sphere project the radial and tangential velocities on $P_j$ and $-\sin\theta P'_j$ respectively, dividing by their squared norms in $dx$, $2/(2j+1)$ and $2j(j+1)/(2j+1)$. A unit translation has both $j=1$ coefficients one. The self block at degree $j$ is
+\[
+                  \begin{pmatrix}j(j+1)&j(j+1)\\2-j&-j\end{pmatrix}.
+\]
+Translate and rotate the other fields before projection, using 36-point Gauss--Legendre quadrature. For the resulting system $A X=B$ with one right side per translating sphere, set $Z=E X$, where $E$ extracts the force coefficients. Thus $Z$ approximates the axial resistance.
+
+\page{17 \quad Sensitivity to the truncation}
+Use $Y$ spanning $\one^\top ZY=0$ and write $D=\one^\top Z\one$. The displacement bilinear form on columns $x,y$ of $Y$ before antisymmetrizing is
+\[
+ -\one^\top Z'[x]y/D
+       =\one^\top E A^{-1} A'[x] X y/D .
+\]
+This follows by differentiating the inverse. As in Section 3 the norm of its skew part in the metric $Y^\top ZY$ gives the optimum. A single adjoint solve supplies the left row; a complex step differentiates each translated block with respect to signed center separation. The diagonal correction to RPY is also differentiated when testing the modified pair law.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Modified RPY & $L=4$ & $L=6$ & $L=8$ \\
+\midrule
+24  &0.99476728&0.99506151&0.99506149&0.99506149\\
+48  &0.99477682&0.99507323&0.99507321&0.99507321\\
+96  &0.99477876&0.99506857&0.99506855&0.99506855\\
+192 &0.99478421&0.99506772&0.99506770&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are ratios to the unmodified RPY optimum at the indicated $n$. The diagonal correction alone slightly overestimates the deficit in these tests.
+
+\subt{Controls and limitations}
+In \texttt{multipoles.py} we compare derivatives against centered real differences in independent arm coordinates for three and six spheres. Halving the difference step reduces relative discrepancies by approximately four. The RPY values lie inside the six RPY intervals from Section 14. For $n=24$ and $L=6$, increasing the quadrature order to 52 changes the computed optimum by less than $10^{-12}$.
+
+For each unit translation we also sample the surface mismatch at 33 polar cosines on each target. The largest sampled component residual at $n=96$ goes from about $1.1\times10^{-5}$ at $L=4$ to $8.4\times10^{-10}$ at $L=8$. This does not bound the continuum error in the derivative or its norm uniformly in $n$. The finite data do not establish even existence of $R$.
 \end{document}

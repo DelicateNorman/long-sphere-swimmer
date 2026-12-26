@@ -2,11 +2,15 @@
 
 [Research note](proof.pdf) · [Verification notes](audit.md) · [Force profiles](profiles.png)
 
-The question asks whether the exact no-slip Stokes equations and the Rotne–Prager–Yamakawa pair mobility yield the same leading small-stroke speed per mean power for a long straight swimmer. The linked spheres all have radius 1/12 and reference separation one. The partial results include a half-line limit for each of two pair laws and an estimate for the error in rigid drag.
+Prove or disprove that the exact no-slip to Rotne–Prager–Yamakawa (RPY) ratio of optimal small-stroke speed per power has a finite limit strictly below one as the chain grows. If true, give a rigorous enclosure below one of width at most 0.0001. The linked spheres all have radius 1/12 and reference separation one. The partial results include a half-line limit for each of two pair laws and an estimate for the error in rigid drag.
 
 ## Reproduction
 
 Run `sh run.sh` here and compare with [output.txt](output.txt). Tested with Python 3.12.3, python-flint 0.9.0, SymPy 1.14.0, NumPy and SciPy. Run `OPENBLAS_NUM_THREADS=1 python3 -B figure.py` with Matplotlib to regenerate the PNG. Use pdfLaTeX and newtx for proof.tex.
+
+## Finite diagnostics for the revised question
+
+Following [the review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9150#issuecomment-8106300878), we tested a modified RPY diagonal and made a separate truncated axisymmetric multipole calculation. Run `OPENBLAS_NUM_THREADS=1 python3 -B multipoles.py`, and compare with [multipoles.txt](multipoles.txt). Sections 16–17 give the field basis and the method. The reported 0.99507 is a numerical lead. At 192 spheres and angular cutoff 6 our ratio is about 0.99506770. Sampled boundary errors and finite truncation comparisons cannot certify the infinite-length or even the continuum limit. The earlier pair-law tests are run separately.
 
 ## Finite brackets
 
@@ -29,6 +33,6 @@ The checker constructs the force-coordinate metric and skew form on the full zer
 
 ## Credit and reuse
 
-Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, 50% each, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivations, checks, programming, graphics and writing.
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, 50% each, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivations, checks, programming, graphics and writing. The restatement, new finite computations and checks used OpenAI Codex (gpt-6.3-astra xhigh), Python, NumPy, SciPy, python-flint, Ruff, TeX Live, Poppler and GitHub CLI.
 
 Original text, data and figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code is licensed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
