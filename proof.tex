@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={End effects in long linked-sphere swimmers},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}HYDRODYNAMICS \quad / \quad LINKED SPHERES}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\rp}{\mathrm{RPY}}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\avg}[1]{\left\langle#1\right\rangle}
+\newcommand{\sk}{\operatorname{skew}}
+\newcommand{\ddt}{\partial_t}
+{\Huge\bfseries\color{ink}End effects in long linked-sphere\\[2pt] swimmers\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}\par
+Equal contributions. Research note for review, 26 December 2026.
+
+\subt{Do accurate towing forces predict optimal swimming?}
+Place $n$ identical spheres on a line in a viscous fluid. By changing the gaps periodically they swim without net force. For infinitesimal strokes with fixed period, let $\eta_n$ be the largest ratio of mean speed in a chosen direction to mean power. Does the pairwise Rotne--Prager--Yamakawa (RPY) approximation give the leading value of $\eta_n$ for the exact no-slip problem?
+
+We propose a theorem for RPY and for the Oseen model. In both cases,
+\[
+ \boxed{\displaystyle \eta_n\sim C\frac{\sqrt{\log n}}{n},\qquad 0<C<\infty .}
+\]
+Each constant is an operator norm on a half-line times a scalar. Leading-order performance is attainable by actuating with forces concentrated near the ends. For rigid translation we prove that RPY and exact Stokes drag agree to leading order, with a strictly positive correction of order $n/\log^2 n$.
+
+\begin{center}\includegraphics[width=.99\linewidth]{profiles.png}\end{center}
+The profiles illustrate a finite RPY calculation. The exact swimming question is left open.
+
+\page{1 \quad A velocity-to-power ratio}
+Use reference center spacing one, angular frequency one and force units in which a single sphere moving at unit speed has drag one. All spheres have radius $a=1/12$. The links exert internal forces, have no hydrodynamic effect and allow arbitrary small changes of all adjacent distances. The centers remain on one axis with unit vector $e$. There is no rotation.
+
+At positions $z_i e$ let the axial mobility $M(z)$ take forces $F_i e$ exerted by the spheres on the fluid to velocities $\dot z_i e$. In the exact model solve the stationary incompressible Stokes equations in unbounded three-dimensional space exterior to all spheres with no slip on each and velocity tending to zero at infinity. Each velocity is constant over its sphere. Axial symmetry and reflection in a meridian plane exclude transverse forces and torques. Normalize forces by $6\pi\mu a$, with viscosity $\mu$. Section 10 gives a variational description.
+
+In either pair approximation let
+\[
+ M_{ii}=1,\quad M_{ij}=r(|z_i-z_j|),\quad
+ r(t)=\alpha(t^{-1}-d\,t^{-3}),\qquad \alpha=3a/2=1/8.
+\]
+Here $d=0$ gives Oseen and $d=2a^2/3=1/216$ gives RPY. We invert the full matrix in each case.
+
+\subt{Strokes}
+Set $z_i=i+X(t)+\eps x_i(t)$ for a fixed smooth $2\pi$-periodic real vector $x$ with at least one varying difference. Solve $\dot z=M(z)F$, $\one^\top F=0$, where $\one$ has all entries one. Write $\avg{\cdot}$ for the period mean. Define
+\[
+      \eta_n(M)=\sup_x\lim_{\eps\to0}
+            \frac{|\avg{\dot X}|}{\avg{F^\top\dot z}}.
+\]
+Adding a periodic common motion to $x$ does not change the ratio. The limit in amplitude precedes the supremum and the limit in $n$. This ratio describes speed per power at fixed frequency. The order of limits and the choice of metric matter for comparison with finite-amplitude efficiencies.
+
+\page{2 \quad The open question}
+Write $\eta_n^{\St}$ and $\eta_n^{\rp}$ for the two problems just described. We ask
+\[
+                       \boxed{\displaystyle
+                       \lim_{n\to\infty}\frac{\eta_n^{\St}}{\eta_n^{\rp}}=1\ ?}
+\]
+The question is whether the equality holds, including existence of that limit. A rigorously separated subsequence would refute it. Establishing only the same growth order would leave the question unresolved.
+
+\subt{Why the comparison involves the ends}
+A sphere deep in a line moving as a rigid body receives substantial assistance from spheres in both directions. In the pair models the unit-speed towing forces near an end are larger by a factor of order $\sqrt{\log n}$ than the average. We prove that it is this scale which enters the optimal propulsion. Extending a periodic bulk wave to all $n$ spheres overlooks the role of the towing force distribution.
+
+Here is a summary of the results submitted for review. Write $D_n=\one^\top M^{-1}\one$ for the rigid drag at unit spacing.
+\begin{itemize}
+\item In Sections 3--9 we obtain, separately for both pair models,
+\[
+ D_n\sim\frac{n}{2\alpha\log n},\qquad
+ \frac{n\,\eta_n}{\sqrt{\log n}}\longrightarrow
+ C=\alpha\sqrt{\frac{2\alpha}{s_\infty}}\,\norm{\mathcal A}.
+\]
+The scalar $s_\infty>0$ comes from finite prediction problems and $\mathcal A$ is a nonzero compact skew operator determined by the same pair law.
+\item For the actual no-slip problem we obtain in Sections 10--13
+\[
+                 D_n^{\St}-D_n^{\rp}=\Theta(n/\log^2 n).
+\]
+In particular the ratio of the two drags tends to one despite a growing absolute error. This does not control the shape derivative of the mobility at an end, required for optimizing propulsion.
+\end{itemize}
+
+The parameter $a$ is fixed throughout. There is no assumption that $a\log n$ tends to zero.
+\page{3 \quad Reducing an infinitesimal stroke}
+For any of the three models use $M$ for the reference mobility and $M'[x]$ for its derivative with respect to center displacements. The three mobilities are positive definite at reference and smooth nearby, as justified below. Write
+\[
+ u=M^{-1}\one,\quad D_n=\one^\top u,\quad u^\top x=0,\quad p=M^{-1}x.
+\]
+The third condition is a choice of the common displacement at each time. Thus $\one^\top p=0$. Differentiating the force-free equation gives
+\[
+ \dot X=\eps^2\frac{u^\top M'[Mp]\dot p}{D_n}+O(\eps^3),\qquad
+ F=\eps\dot p+O(\eps^2),\quad
+ F^\top\dot z=\eps^2\dot p^\top M\dot p+O(\eps^3).
+\]
+Indeed $\dot X=-\eps\,\one^\top M(z)^{-1}\dot x/(\one^\top M(z)^{-1}\one)$ and the derivative of the inverse is $-M^{-1}M'[x]M^{-1}$. All expansions here are at fixed $n$ and fixed stroke.
+
+\subt{Pairwise formulas}
+In either pair model let $T_{ii}=0$ and
+\[
+ T_{ij}=\operatorname{sgn}(i-j)
+   \left(\frac1{|i-j|^2}-\frac{3d}{|i-j|^4}\right)\quad(i\ne j).
+\]
+The derivative entry is $-\alpha T_{ij}(x_i-x_j)$. Use the bilinear form
+\[
+ L_n(p,q)=\sum_i u_i\sum_j T_{ij}\big((Mp)_i-(Mp)_j\big)q_j,\qquad
+ A_n(p,q)=\frac{L_n(p,q)-L_n(q,p)}2 .
+\]
+Take its norm on the zero-sum vectors with metric $\norm{p}_M^2=p^\top M p$. Then
+\[
+                        \eta_n=\frac{\alpha}{D_n}\norm{A_n}. \tag{1}
+\]
+In fact the symmetric part integrates to zero. Subtracting the time mean of $p$ changes neither integral. Cauchy--Schwarz and the period-$2\pi$ Wirtinger inequality then give the upper bound. If unit vectors $v,w$ realize the skew norm, $p=v\cos t+w\sin t$ gives equality directly. This is a force-coordinate form of the small-stroke eigenvalue reduction [1].
+
+\page{4 \quad A uniform energy norm}
+Write $r_0=1$, $r_k=r(k)$ for $k>0$. At reference $M_{ij}=r_{|i-j|}$. Both models satisfy
+\[
+ \norm{p}_M^2=\int_{-\pi}^\pi \mathcal M(t)|\widehat p(t)|^2\frac{\dd t}{2\pi},
+ \quad
+ \mathcal M(t)=1-2\alpha\log(2|\sin(t/2)|)
+              -2\alpha d\sum_{k\ge1}\frac{\cos(kt)}{k^3},
+\]
+where $\widehat p(t)=\sum_j p_j\exp(\mathrm ijt)$ with zero extension outside the array. This follows by the logarithmic Fourier series, for instance by radial limits of the power series in $L^2$. In particular
+\[
+  \frac34\le\mathcal M(t)\le C(1+|\log|t||)\qquad(0<|t|\le\pi)
+\]
+using $\log 2<0.7$ and $\sum k^{-3}<2$. This proves positive definiteness and gives the same constants for all finite lengths.
+
+\subt{Prediction of a new endpoint}
+For $m\ge1$ define
+\[
+ b^{(m)}=M_m^{-1}(r_1,\ldots,r_m)^\top,\qquad
+ s_m=1-\sum_{j=1}^m b^{(m)}_j r_j,
+\]
+where $M_m$ is the reference matrix of length $m$. In the metric of the sequence of indices $0,1,\ldots,m$, these are the coefficients of the orthogonal projection of the unit vector at zero onto the other $m$ vectors, and the squared residual norm. Consequently $s_m\downarrow s_\infty\ge3/4$. By nested projections the zero-extended coefficient vectors converge in the energy norm and thus in $\ell^2$ to a vector $\beta$.
+
+We next prove the stronger convergence
+\[
+ b^{(m)}\ge0,\quad \sum_j b^{(m)}_j<1,\qquad
+ b^{(m)}\to\beta\text{ in }\ell^1,\quad\sum_j\beta_j=1. \tag{2}
+\]
+This step allows the entire towing force profile to be controlled uniformly up to a moving endpoint.
+
+\page{5 \quad Convex ratios give nonnegative coefficients}
+Minimize the same prediction error under the provisional restrictions $b_j\ge0$. Denote the minimizer by $b$. For $1\le i\le m$, define
+\[
+                  F_i=\sum_{k=1}^m b_k r_{|i-k|}/r_i.
+\]
+The first variation gives $F_i\ge1$ and equality wherever $b_i>0$. Set $F_0=\sum_k b_k r_k<1$, since the squared error is $1-F_0$ by equality on the support, and is strictly positive. The support is nonempty because all $r_i>0$.
+
+\subt{Discrete convexity between occupied sites}
+For fixed $k$, $r_{|i-k|}/r_i$ is convex on each side of $k$, including the corresponding endpoint value at $k$. To see this, on $1\le t\le k-1$ use $r(k-t)/r(t)$, a product of two nonnegative increasing convex functions. Indeed $r$ is decreasing convex and $(1/r)''=2dt(3d+t^2)/(\alpha(t^2-d)^3)\ge0$. On $t\ge k+1$ the ratio $r(t-k)/r(t)$ is decreasing and log-convex. For $J=\log r$ one has
+\[
+ J'''(t)=\frac{-2(t^6-15dt^4+9d^2t^2-3d^3)}{t^3(t^2-d)^3}<0
+\]
+for $t\ge1$, so $J''$ is positive decreasing to zero.
+
+At the adjacent sites $i=k\pm1$ where a three-point test is needed, $1/r_k\ge 2r_1/r_{k\pm1}$ follows from $r_k/r_{k+1}\le2$ and $4r_1<1$. At $i=1$ with $k\ge3$ use
+\[
+        2r_{k-1}/r_1\le r_k+r_{k-2}/r_2.
+\]
+Indeed $r_k/r_{k-1}\ge1/2$, $r_{k-2}/r_{k-1}\ge1$, and $2/r_1-1/r_2\le1/2$ by substitution. These tests include the special value at zero.
+
+Between consecutive support indices, including the initial interval from zero, convexity gives $F_i\le1$. After the last support index the ratios are decreasing. Thus $F_i=1$ for all $i\ge1$ in the array, proving that the constrained minimizer solves the original system.
+\page{6 \quad Uniform profile near an end}
+The equation at $i=m$ gives $r_m=\sum_k r_{m-k} b^{(m)}_k>r_m\sum_k b^{(m)}_k$. Hence $\beta\ge0$ and $\sum\beta_k\le1$. For each fixed $i$ the limiting equation is
+\[
+               r_i=\sum_{k\ge1}r_{|i-k|}\beta_k,
+\]
+by $\ell^2$ convergence. Sum from $i=1$ to $N$ and divide by $\sum_{i=1}^N r_i\sim\alpha\log N$. For each fixed $k$ the ratio of the shifted sum to this denominator tends to one, and is uniformly bounded for all $N,k$ by using $1+2\sum_{i=1}^N r_i$ in the numerator. Dominated convergence gives $\sum_k\beta_k=1$. Nonnegativity and convergence of total masses now imply $\ell^1$ convergence, proving (2).
+
+\subt{Recovering the towing forces}
+Let $u^{(n)}=M_n^{-1}\one$, $U_n=u_1^{(n)}=u_n^{(n)}$. Taking $s_0=1$ and the empty preceding system when needed, block elimination gives
+\[
+ U_n=\frac{1-\sum b^{(n-1)}_k}{s_{n-1}}>0,\qquad
+ u^{(n)}_{2:n}=u^{(n-1)}-U_n b^{(n-1)}.
+\]
+Elimination from the other end gives the reversed version. In particular $U_n$ is nonincreasing. All components of $u^{(n)}$ are positive. To avoid imposing any sign condition on its interior entries, subtract the two block reductions:
+\[
+ \frac{u_i^{(n)}}{U_n}=1-\sum_{k<i} b_k^{(n-1)}
+                              +\sum_{k>n-i}b_k^{(n-1)}.
+\]
+This is strictly positive by (2) and at most two. For each fixed $i$ it tends to
+\[
+                          v_i=1-\sum_{k<i}\beta_k .
+\]
+Moreover for $K<i\le n-K$ both $u_i^{(n)}/U_n$ and $v_i$ are small uniformly as $K\to\infty$ and $n\to\infty$, by (2). By reflection,
+\[
+                \sup_{1\le i\le n}
+          |u_i^{(n)}/U_n-v_i-v_{n+1-i}|\longrightarrow0. \tag{3}
+\]
+
+\page{7 \quad Towing force and drag scale}
+An elementary estimate on row sums gives
+\[
+ \norm{M_n\one-(2\alpha\log n)\one}_2=O(\sqrt n).
+\]
+Indeed row $i$ has sum $1+\alpha(H_{i-1}+H_{n-i})+O(1)$ with $H_k$ the harmonic numbers and $H_0=0$. The squared differences are bounded by a constant times $1+\log^2(i/n)+\log^2((n+1-i)/n)$, of mean $O(1)$ by integration. The uniform inverse norm then gives
+\[
+                  \norm{u^{(n)}}_2=O(\sqrt n/\log n).
+\]
+Taking the scalar product of the row-sum estimate with $u^{(n)}$ sharpens the resulting drag estimate:
+\[
+                  D_n=\frac{n}{2\alpha\log n}+O(n/\log^2 n). \tag{4}
+\]
+
+\subt{Taking the increment}
+Summing the block elimination in Section 6 yields
+\[
+                 D_n-D_{n-1}=s_{n-1}U_n^2.
+\]
+Both factors are nonincreasing and positive. Hence the increment is asymptotic to $1/(2\alpha\log n)$, by bounding it between the average increments on $[n,2n]$ and $[\lfloor n/2\rfloor,n]$ and using (4). In particular
+\[
+                 U_n\sim(2\alpha s_\infty\log n)^{-1/2}. \tag{5}
+\]
+As $n$ grows, the endpoint is thus loaded more strongly than a typical site measured by mean towing force. The enhancement follows from the geometry of the sequence of projections, without prescribing a boundary layer thickness.
+
+For swimming one still has to show that the concentration in (3) transfers to the velocity form. In particular, using the largest eigenvalue of the full mobility as a norm bound would cost a growing logarithmic factor.
+
+\page{8 \quad Controlling differences of velocities}
+Let $\HH$ be the completion of real finitely supported sequences on indices $1,2,\ldots$ in the energy norm of Section 4. A coordinate $(Mp)_i$ means $\langle e_i,p\rangle_{\HH}$ where $e_i$ is the unit vector at $i$. Both this evaluation and $p_i$ are continuous. For a bounded sequence $v$ use
+\[
+ L_v(p,q)=\sum_{i\ge1} v_i\sum_{j\ge1} T_{ij}
+                  ((Mp)_i-(Mp)_j)q_j .
+\]
+This is a bounded form, with
+\[
+                  |L_v(p,q)|\le C\norm v_\infty \norm p_{\HH}\norm q_{\HH}. \tag{6}
+\]
+Indeed, for finitely supported $p$ extend by zero to all integers and form the same convolution $Mp$ on the whole line. By Parseval and Section 4,
+\[
+ \begin{split}
+ \sum_{j\in\mathbb Z}|(Mp)_{j+k}-(Mp)_j|^2
+ &\le \sup_{0<|t|\le\pi}|1-\exp(\mathrm ikt)|^2\mathcal M(t)\,\norm p_{\HH}^2\\
+ &\le C(1+\log(1+|k|))\norm p_{\HH}^2 .
+ \end{split}
+\]
+Use $|1-\exp(\mathrm ikt)|\le\min(2,|kt|)$ for the last bound. Apply Cauchy--Schwarz for each fixed difference $k=i-j$ and sum with $|T_{ij}|\le |k|^{-2}$, using $\norm q_2\le C\norm q_{\HH}$. This proves (6) by density.
+
+\subt{A compact half-line operator}
+Now use $v$ from Section 6 and let $\mathcal A$ be the skew operator representing $(L_v(p,q)-L_v(q,p))/2$. The tail of $v$ tends uniformly to zero. Truncate first to finitely many $i$, then to bounded $|i-j|$. Equation (6) and the convergent sum over offsets show norm convergence of these finite-rank approximations, so $\mathcal A$ is compact.
+
+Also $L_v(e_1,e_2)\le-(1-3d)(1-\alpha)$ by the $i=1$ term and monotonicity of $r_j$. In $L_v(e_2,e_1)$ the $i=2$ term is nonnegative and the others total at least $-\alpha\sum_{k\ge2}k^{-2}$. Thus $\norm{\mathcal A}>0$.
+\page{9 \quad The two ends decouple in norm}
+Let $E_n\subset\HH$ consist of forces supported in $[1,n]$ with sum zero, and $P_n$ be the orthogonal projection onto $E_n$. These spaces increase with dense union. Indeed any finitely supported vector can be made zero-sum by spreading its opposite total uniformly over $m$ additional sites, with squared norm $O(\log m/m)$ for the added vector by row sums. Hence $P_n\to I$ strongly.
+
+Use $R_n$ for reflection of $E_n$ in the midpoint of the array, extended by zero on $E_n^\perp$. It is self-adjoint of norm one and tends weakly to zero. For fixed finite zero-sum vectors this follows from decay of the kernel $r_j$ as $j\to\infty$, then use density. On $E_n$ write $B_n=P_n\mathcal A P_n$. By (3), (6) and sign reversal of $T$ on reflection, the operator of $A_n/U_n$ in (1) is
+\[
+                    B_n-R_n B_n R_n+o(1)
+\]
+in norm. Indeed, truncate each half-line weight at $i=n$. This changes either compressed form by at most $C\sup_{i>n}v_i=o(1)$ by (6). Then $q_j=0$ for $j>n$ keeps both indices inside the array. Equation (3) controls the remaining weight error by (6).
+
+\subt{Why the factor is one}
+Approximate $\mathcal A$ within $\epsilon$ by an operator $F$ supported on a fixed finite-dimensional space $W$ in both input and output. Let $J_n:W\oplus W\to E_n$ send $(x,y)$ to $P_nx+R_n y$. Then $J_n^*J_n\to I$ in norm by strong convergence on $W$ and weak vanishing of the cross terms. Thus $J_n\operatorname{diag}(F,-F)J_n^*$ has norm tending to $\norm F$ by polar decomposition. The error in replacing $\mathcal A$ by $F$ in the two terms is at most $2\epsilon$. This proves
+\[
+                     \norm{A_n}/U_n\to\norm{\mathcal A}.
+\]
+Equations (1), (4) and (5) yield the claimed limit of $n\eta_n/\sqrt{\log n}$.
+
+For every tolerance one can attain that limit to within the tolerance by a first-harmonic force using only a fixed number of sites near one end. Approximate a maximizing pair for $\mathcal A$ by finite zero-sum vectors and use (3) and weak vanishing of the reflected compact term on that pair. This localization concerns the linearized forces. The associated displacements $Mp$ need not be confined to those sites.
+
+\page{10 \quad Exact no-slip mobility}
+Use the real Hilbert space of divergence-free vector fields on $\R^3$ with square-integrable gradient and belonging to $L^6$, with inner product
+\[
+  (v,w)_{\rm f}=\frac1{6\pi a}\int_{\R^3}\nabla v:\nabla w\,\dd X .
+\]
+For fields constant inside the balls this is the normalized dissipation form, since integration by parts for divergence-free fields on all of space gives the same form with twice the product of symmetric gradients. The identities extend to the homogeneous energy space by density. Let $\mathcal V$ be the closed subspace of fields constant on each ball, with each constant parallel to $e$. It is closed by the local $L^2$ bound from Sobolev embedding. Use $\Pi$ for orthogonal projection onto $\mathcal V$.
+
+For each ball centered at $X_i=i e$ define the field $W_i=e$ inside and, for $\rho=|X-X_i|>a$ and $\nu=(X-X_i)/\rho$, set
+\[
+ W_i(X)=\left[\frac{3a}{4\rho}(I+\nu\nu^\top)+
+              \frac{a^3}{4\rho^3}(I-3\nu\nu^\top)\right]e .
+\]
+This isolated translating-sphere solution is continuous and divergence-free. Substitution gives $\mu\Delta W_i=\nabla p_i$ outside with $p_i=3\mu a(e\cdot\nu)/(2\rho^2)$. On the surface the traction for the normal pointing into the fluid is $-3\mu e/(2a)$. Integration by parts, taking zero pressure in the ball, gives for every energy test
+\[
+                (W_i,v)_{\rm f}=\operatorname{avg}_{\partial B_i} e\cdot v .
+\]
+Here $\operatorname{avg}$ denotes the surface average. Thus on $\mathcal V$ the functional extracts the axial velocity of the $i$th sphere.
+
+The Stokes solution with given axial loads $p$ is the Riesz representative of the work functional on $\mathcal V$, namely $\Pi\sum_i p_i W_i$. Equivalently this is the minimum dissipation formulation with constant sphere velocities and prescribed resultant loads in the weak equation. Therefore the exact mobility $M^{\St}$ is the Gram matrix of $\Pi W_i$.
+
+\page{11 \quad Recovering the pair approximation}
+The Gram matrix of the unprojected fields is precisely $M^{\rp}$. To see this, outside its own ball $W_i$ is biharmonic by the Stokes equation and harmonic pressure. The average of a smooth biharmonic function over a sphere of radius $a$ is its center value plus $a^2/6$ times its Laplacian there. Indeed the spherical mean solves $m''+2m'/r=\Delta v(0)$ by the harmonic mean property of $\Delta v$. For $i\ne j$ and $t=|i-j|$, the axial value and Laplacian at the receiving center are
+\[
+ e\cdot W_i(X_j)=\frac{3a}{2t}-\frac{a^3}{2t^3},\qquad
+ e\cdot\Delta W_i(X_j)=-\frac{3a}{t^3}.
+\]
+Averaging gives $3a/(2t)-a^3/t^3$, the stated RPY entry.
+
+\subt{Uniform coercivity and differentiability}
+The exact matrix satisfies $M^{\St}\ge cI$ with $c>0$ independent of $n$. Indeed arbitrary prescribed constant axial velocities $v_i$ extend to a field in $\mathcal V$ at squared norm at most $C\sum v_i^2$. Use disjoint neighborhoods of radius $1/3$ and in each take the curl of a cutoff of $v_i e\times(X-X_i)/2$. Testing the work functional with $v_i=p_i$ proves the bound.
+
+Smooth dependence on displacements for each finite array can be seen by pulling the weak equation back to the fixed domain. Choose a smooth diffeomorphism $\Phi$ equal to the respective translations in neighborhoods of the balls and to the identity outside slightly larger disjoint neighborhoods, using fixed cutoffs. For small parameters the map
+\[
+             v\longmapsto (D\Phi\, v/\det D\Phi)\circ\Phi^{-1}
+\]
+preserves divergence freedom by change of variables against gradients, and preserves the constant velocities on the balls. The pulled-back inner product is smooth in operator norm since the coefficients and first derivatives vary smoothly on a compact set and local $L^2$ is controlled by energy. Coercivity persists under a small perturbation and inversion is smooth. This justifies the fixed-$n$ mobility derivative in Section 3.
+\page{12 \quad Bounding the rigidity correction}
+For this section write $A=M_n^{\rp}$ and $B=M_n^{\St}$. The Gram description shows that $E=A-B$ satisfies
+\[
+           p^\top E p=\norm{(I-\Pi)W}_{\rm f}^2,\qquad
+           W=\sum_i p_i W_i .
+\]
+We first prove $0\le E\le CI$ with a constant independent of length. In a ball of radius $1/3$ about $X_j$, the part due to other spheres is smooth. Subtract its value at $X_j$ and call this difference $Z_j$. Its $C^2$ norm in that ball is at most
+\[
+               C g_j,\qquad g_j=\sum_{i\ne j}\frac{|p_i|}{|i-j|^2}
+\]
+by differentiation of the single-sphere formula and the mean value theorem. The subtracted value is axial since all centers lie on one axis.
+
+\subt{Local divergence-free repair}
+With $y=X-X_j$ and a smooth radial cutoff $\chi$ equal to one near the sphere and inside it, supported in the radius-$1/3$ ball, use the correction
+\[
+             Y_j=\nabla\times\left[\chi(y)\int_0^1
+                     t Z_j(X_j+t y)\times y\,\dd t\right].
+\]
+The curl without cutoff gives $Z_j$, since the integrand after taking the curl is $\partial_t(t^2 Z_j(X_j+t y))$ by zero divergence. Thus $W-\sum Y_j$ is constant with axial value in each sphere. Disjoint supports, the derivative bound and the summable kernel of $g_j$ yield
+\[
+                 p^\top E p\le\norm{\sum_jY_j}_{\rm f}^2
+                    \le C\sum_j g_j^2\le C'\norm p_2^2 .
+\]
+In particular, projecting to exact no-slip motion costs a bounded operator in this force norm even though the pair mobility has a largest eigenvalue growing logarithmically.
+
+\page{13 \quad A strict lower bound on the drag error}
+If $p_i\ge0$, there is also a lower bound $p^\top E p\ge c\norm p_2^2$ for $n\ge2$. To prove it, inside ball $j$ the axial second derivative of the axial component of $W_i$ for $i\ne j$ satisfies on a fixed concentric smaller ball
+\[
+                     \partial_e^2(e\cdot W_i)\ge c |i-j|^{-3}.
+\]
+At the center this derivative is $3a\,t^{-3}(1-2a^2/t^2)$ for $t=|i-j|\ge1$. The third derivatives in the ball are bounded by $C t^{-4}$, giving the uniform smaller ball. The contribution of $W_j$ is constant in the interior. Since $\Pi W$ is constant there as well, the same test on $(I-\Pi)W$ gives the sum of the nonnegative contributions.
+
+Pair this derivative with a fixed nonnegative smooth bump of integral one translated to the smaller ball and integrate by parts once. Cauchy--Schwarz bounds the result above by $C\norm{\nabla (I-\Pi)W}_{L^2(B_j)}$. The lower bound from immediate neighbors alone is $c(p_{j-1}+p_{j+1})$, with missing entries zero. Squaring and summing over disjoint balls proves the claim.
+
+\subt{Passing to resistance}
+Take $u=A^{-1}\one>0$ from Section 6 for RPY. Since $\one=Au=Bu+Eu$, we have
+\[
+ \one^\top(B^{-1}-A^{-1})\one
+           =u^\top E u+(Eu)^\top B^{-1}(Eu).
+\]
+The right side is comparable to $\norm u_2^2$ by the two defect estimates and uniform coercivity of $B$. The upper estimate of Section 7 and $\norm u_2\ge D_n^{\rp}/\sqrt n$ give
+\[
+             D_n^{\St}-D_n^{\rp}=\Theta(n/\log^2 n).
+\]
+The differentiation of the projected mobility involves a moving subspace. A uniform bound on the projection error above does not provide the required relative bound for the skew swimming form. Near-end variations remain particularly relevant.
+\page{14 \quad Certifying finite pair arrays}
+For a finite array let $S$ have columns $e_i-e_{i+1}$, a basis of the zero-sum force space. Define
+\[
+ G=S^\top M S,\qquad Z=M(\operatorname{diag}(u)T+\operatorname{diag}(Tu)),
+ \qquad J=\tfrac12 S^\top(Z-Z^\top)S.
+\]
+The formula for $Z$ follows by collecting coefficients of $q_j$ in $L_n(p,q)$, using $T^\top=-T$. Then $\norm{A_n}=\norm{G^{-1/2}JG^{-1/2}}_2$. This norm is strictly below $q>0$ if and only if
+\[
+                         q^2G+JG^{-1}J>0
+\]
+as a quadratic form, by congruence with $G^{-1/2}$ and skew symmetry. A negative direction certifies the opposite strict inequality.
+
+The script \texttt{verify.py} evaluates this test for $q=D_n\eta/\alpha$ using real balls and symmetric elimination. A negative pivot after positive earlier pivots gives a negative direction. Positive pivots through the last one certify positive definiteness. Here are selected enclosures, with both endpoints strict.
+\begin{center}\small
+\begin{tabular}{rcc}
+\toprule
+$n$ & $10^{10}\eta_n^{\rm Oseen}$ & $10^{10}\eta_n^{\rp}$ \\ \midrule
+3 & $(401394838,401394839)$ & $(395301423,395301424)$\\
+12 & $(197066795,197066796)$ & $(194569277,194569278)$\\
+48 & $(53212571,53212572)$ & $(52540635,52540636)$\\
+96 & $(27884886,27884887)$ & $(27533185,27533186)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent calculation in \texttt{independent.py} differentiates the connection from arm rates to velocity by a complex step and works directly in arm coordinates. It reproduces all twelve brackets and tests finite cycles. The figure uses the 96-sphere RPY calculation. Its right panel shows squared oscillatory force amplitudes divided by their sum, distinct from the dissipated power which includes off-diagonal contributions.
+
+The finite enclosures concern the pair laws. No exact no-slip swimming data or explicit error at a finite $n$ for the asymptotic formulas are asserted.
+
+\page{15 \quad Sources and limits of the comparison}
+\begin{enumerate}
+\item B.\ U.\ Felderhof, \href{https://arxiv.org/abs/1504.05794v2}{Efficient swimming of an assembly of rigid spheres at low Reynolds number}, Sections III--V. The small-amplitude velocity and power forms lead to a generalized eigenvalue problem. The Oseen example concerns three collinear spheres.
+\item V.\ A.\ Vladimirov, \href{https://arxiv.org/abs/1209.0171v1}{On self-propulsion of $N$-sphere micro-robot}. A related expansion for longitudinal link-length cycles with a small sphere-size parameter.
+\item Q.\ Wang, \href{https://arxiv.org/abs/1909.12952v1}{Optimal Strokes of Low Reynolds Number Linked-Sphere Swimmers}. The finite calculations include the effect of varying the number of spheres and compare different types of shape actuation.
+\item F.\ Alouges, A.\ DeSimone, L.\ Giraldi, Y.\ Or and O.\ Wiezel, \href{https://arxiv.org/abs/1801.04687v3}{Energy-optimal strokes for multi-link microswimmers: Purcell's loops and Taylor's waves reconciled}. Their multi-link bending problem illustrates the relevance of traveling waves at large link count. Here we vary the axial spacings.
+\item G.\ D.\ J.\ Phillies, \href{https://arxiv.org/abs/1811.04190v1}{Hydrodynamics of Interacting Rods}, Eqs.\ (2)--(6). The axial part of the two-particle tensor in Eq.\ (3) gives our RPY entry. The higher-body terms illustrate the distinction from a full mobility.
+\item V.\ Singh and A.\ Choudhary, \href{https://arxiv.org/abs/2604.27348v2}{Propulsion and far-field hydrodynamics of linked-sphere microswimmers with viscoelastic deformability}. A recent related system with passive viscoelastic elements and different actuation constraints.
+\end{enumerate}
+
+We have not found the leading optimal swimming comparison between exact Stokes and RPY for long arrays at fixed radius in these works. The results here are proposed for review. The dissipation is the mechanical power delivered to the fluid. Energy consumption inside the links, interaction with walls, Brownian forcing, and nonzero inertia are excluded.
+
+\subt{Credit}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivation, programming, verification, graphics and writing.
+\end{document}

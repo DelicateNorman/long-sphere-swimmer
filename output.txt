@@ -1,0 +1,18 @@
+3 Oseen between 401394838 and 401394839 over 10000000000
+3 RPY between 395301423 and 395301424 over 10000000000
+6 Oseen between 362145317 and 362145318 over 10000000000
+6 RPY between 357372382 and 357372383 over 10000000000
+12 Oseen between 197066795 and 197066796 over 10000000000
+12 RPY between 194569277 and 194569278 over 10000000000
+24 Oseen between 101816841 and 101816842 over 10000000000
+24 RPY between 100527351 and 100527352 over 10000000000
+48 Oseen between 53212571 and 53212572 over 10000000000
+48 RPY between 52540635 and 52540636 over 10000000000
+96 Oseen between 27884886 and 27884887 over 10000000000
+96 RPY between 27533185 and 27533186 over 10000000000
+36 invalid, shifted or swapped brackets rejected
+translating sphere, surface traction, receiving average and axial curvature checked
+derivative identities and endpoint constants checked
+12 complex-step arm calculations in the certified brackets
+four finite-stroke tests at three amplitudes show quadratic convergence
+two 1001-sphere end profiles agree with prediction sums to < 1e-11
